@@ -176,7 +176,8 @@ fn test_drop_sync_error() {
         assert_eq!(engine.first_index(1).unwrap(), 1);
     }
 
-    // Recycled-file cleanup still runs during SinglePipe::drop when try_close fails.
+    // Recycled-file cleanup still runs during SinglePipe::drop when try_close
+    // fails.
     {
         let engine = Engine::open_with_file_system(cfg.clone(), fs.clone()).unwrap();
         for idx in 2..20 {
